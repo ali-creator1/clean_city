@@ -1,0 +1,50 @@
+====================================
+  CleanCity - Test Accounts
+====================================
+  All passwords: password
+====================================
+
+ROLE: Personne (Citoyen)
+  Email:    personne@test.com
+  Password: password
+  Dashboard: Stats des signalements, creer/voir signalements
+
+ROLE: Baladiya (Municipalite)
+  Email:    baladiya@test.com
+  Password: password
+  Dashboard: Gestion des signalements, assigner aux entreprises
+
+ROLE: Company (Entreprise)
+  Email:    company@test.com
+  Password: password
+  Dashboard: Signalements assignes, changer statut (en cours/termine)
+
+ROLE: Company (Entreprise) - linked generated account
+  Email:    clean.pro@company.local
+  Password: password
+
+ROLE: Company (Entreprise) - linked generated account
+  Email:    ali.elmoudden@company.local
+  Password: password
+
+====================================
+  Views accessible per role
+====================================
+
+PERSONNE:
+  - /dashboard          -> Stats personnels
+  - /signalements       -> Liste & CRUD signalements
+
+BALADIYA:
+  - /dashboard          -> Stats globaux
+  - /baladiyas/signalements -> Tous les signalements (assigner)
+  - /companies          -> Liste des entreprises
+
+COMPANY:
+  - /dashboard          -> Stats entreprise
+  - /companies/{id}/signalements -> Signalements assignes (changer statut)
+
+COMMON:
+  - /                   -> Landing page (public)
+  - /login              -> Connexion
+  - /register           -> Inscription
